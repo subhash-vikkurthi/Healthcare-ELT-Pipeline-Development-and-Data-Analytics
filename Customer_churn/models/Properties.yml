@@ -1,0 +1,20 @@
+models:
+    - name: STG_CUSTOMERS_CHURN
+      columns:
+        - name: CUSTOMER_ID
+          data_tests:
+            - unique
+            - not_null:
+                config:
+                    severity: warn
+        - name: SIGNUP_DATE 
+          data_tests:
+            - not_null:
+                config:
+                    severity: Warn
+
+        - name: PAYMENT_METHOD
+          data_tests:
+            - accepted_values:
+                arguments:
+                  values: ['electronic_check','bank_transfer','mailed_check','credit_card']

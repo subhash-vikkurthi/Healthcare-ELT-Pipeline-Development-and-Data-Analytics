@@ -1,1 +1,3 @@
-select {{total_amount('MONTHLYCHARGES','TENURE')}} from {{source('customers_File','CUSTOMER_DATA')}}
+select distinct LATE_PAYMENTS
+
+from {{ source('customers_File', 'CUSTOMER_DATA') }}

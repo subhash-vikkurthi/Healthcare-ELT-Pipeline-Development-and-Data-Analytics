@@ -12,4 +12,6 @@ SELECT
 
 {% endfor %}
 
+,
+loaded_by,load_date
 from {{ source('customers_File', 'CUSTOMER_DATA') }} limit 25
