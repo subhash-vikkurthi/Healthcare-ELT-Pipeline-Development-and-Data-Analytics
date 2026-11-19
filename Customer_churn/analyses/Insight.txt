@@ -1,0 +1,17 @@
+
+
+==> Gender have only [Male,Female,Other]
+
+==> education [master,phd,college,bachelor,high_school]
+
+==> marital_status [divorced,widowed,married,single]
+
+==> contract [one_year,month_to_month,two_year]
+
+==> payment_method[credit_card,electronic_check,bank_transfer,mailed_check]
+
+==> paperless_billing[Yes,No]
+
+
+
+Test Columns education,marital_status,contract,payment_method,paperless_billing

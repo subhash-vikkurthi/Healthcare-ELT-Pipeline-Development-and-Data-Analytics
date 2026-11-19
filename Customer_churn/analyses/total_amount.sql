@@ -1,0 +1,1 @@
+select {{total_amount('MONTHLYCHARGES','TENURE')}} from {{source('customers_File','CUSTOMER_DATA')}}

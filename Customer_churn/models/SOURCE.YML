@@ -1,0 +1,6 @@
+sources:
+  - name: customers_File
+    database: CUSTOMER_DETAILS  
+    schema: BRONZE_LAYER  
+    tables:
+      - name: CUSTOMER_DATA

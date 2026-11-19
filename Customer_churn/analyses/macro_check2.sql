@@ -1,0 +1,1 @@
+select {{type_conversion2('SENIOR_CITIZEN')}} from {{ source('customers_File', 'CUSTOMER_DATA') }} limit 25
