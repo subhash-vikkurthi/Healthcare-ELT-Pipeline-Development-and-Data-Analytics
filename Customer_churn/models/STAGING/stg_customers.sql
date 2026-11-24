@@ -8,7 +8,7 @@ incremental_strategy = 'merge')
 
 {% set max_date%}
 
-select coalesce(max(date),'1900-01-01') from {{this}}
+select coalesce(max(load_date),'1900-01-01') from {{this}}
 
 {% endset %}
 
@@ -18,7 +18,7 @@ select coalesce(max(date),'1900-01-01') from {{this}}
 'HAS_TECH_SUPPORT','HAS_STREAMING_TV','HAS_STREAMING_MOVIES','CHURN'] %}
 
 with raw_customers as (
-SELECT * FROM {{ source('customers_File', 'CUSTOMER_DATA') }} LIMIT 10),
+SELECT * FROM {{ source('customers_File', 'CUSTOMER_DATA') }} limit 500),
 
 transformed_customers_data as (
 
@@ -58,16 +58,17 @@ select CUSTOMER_ID,
          from raw_customers
          
         {% if is_incremental() %}
+  
+         where load_date > ({{ max_date }})
 
-        where load_date > {{max_date}}
-        
-        {% endif %})
-        ,
+        {% endif %}
+
+),
 
          deduplicated_data as (
 
             select *,
-            row_number() over(partition by customer_id order by SIGNUP_DATE ) as ranking  from transformed_customers_data
+            row_number() over(partition by customer_id order by load_date DESC ) as ranking  from transformed_customers_data
          )
 
 select * exclude(ranking) from deduplicated_data

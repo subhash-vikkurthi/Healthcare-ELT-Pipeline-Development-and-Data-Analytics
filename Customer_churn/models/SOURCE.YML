@@ -4,3 +4,5 @@ sources:
     schema: BRONZE_LAYER  
     tables:
       - name: CUSTOMER_DATA
+      
+      - name: RAW_HOSPITAL_BILLING

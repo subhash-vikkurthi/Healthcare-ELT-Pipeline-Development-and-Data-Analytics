@@ -1,0 +1,10 @@
+gender [Male,Female],
+age min = 2,max = 85
+visit_type = [Outpatient,inpatient,emergency],
+departments = [select distinct(initcap(trim(department))) from RAW_HOSPITAL_BILLING;]
+doctor_name = OK
+service_category = [select distinct(initcap(trim(service_category))) from RAW_HOSPITAL_BILLING;]
+service_name = select distinct(initcap(trim(service_name))) from RAW_HOSPITAL_BILLING;
+city = select distinct(initcap(trim(city))) from RAW_HOSPITAL_BILLING;
+region = [north,south,west]
+payment_method = [pening,paid]
