@@ -1,0 +1,34 @@
+models:
+    - name: STG_Hospital_Billings
+      columns:
+        - name: BILL_ID
+          data_tests: 
+            - unique
+            - not_null:
+                config:
+                  severity: warn
+        
+        - name: PATIENT_GENDER
+          data_tests:
+            - accepted_values:
+                arguments:
+                  values: ['Male','Female']
+                config:
+                  severity: warn
+
+        - name: VISIT_TYPE
+          data_tests:
+            - accepted_values:
+                arguments:
+                  values: ['Outpatient','Inpatient','Emergency']
+                config:
+                  severity: warn
+        
+        - name: SERVICE_CATEGORY
+          data_tests:
+            - accepted_values:
+                arguments: 
+                  values: ['Consultation','Pharmacy','Scan','Lab Test','Room Charges','Procedure']
+                config:
+                  severity: warn
+          
