@@ -7,4 +7,38 @@ service_category = [select distinct(initcap(trim(service_category))) from RAW_HO
 service_name = select distinct(initcap(trim(service_name))) from RAW_HOSPITAL_BILLING;
 city = select distinct(initcap(trim(city))) from RAW_HOSPITAL_BILLING;
 region = [north,south,west]
-payment_method = [pening,paid]
+payment_method = [pending,paid]
+
+['patient_gender','visit_type','department','doctor_name','service_category','service_name','city','region','Payments_status']
+
+bill_id,visit_id,patient_id,patient_age,visit_date,hospital_branch,
+payer_type,quantity,unit_price,total_amount,insurance_amount,payment_status
+
+
+['Outpatient','Inpatient','Emergency'] = visit_type
+
+['Consultation','Pharmacy','scan','Lab Test','Room Charges','Procedure'] = service_category
+
+['Paid','Pending'] = Payment_status
+
+im_tables = [dim_customers,dim_departments,dim_doctors,dim_hospital,dim_payments,dim_services]
+
+bill_id,visit_id,patient_id,patient_gender,patient_age,visit_date,visit_type,
+department,doctor_name,service_category,service_name,hospital_branch,city,region,
+payer_type,quantity,unit_price,total_amount,insurance_amount,payment_status
+
+
+dim_customers = [patient_id,patient_age,patient_gender]
+
+dim_visit = [visit_id,visit_date,visit_type] == completed
+
+dim_doctors = [doctor_id(Sk),doctor_name,department]
+
+dim_services = [service_id(sk),service_category,service_name] -- == completed
+
+dim_hospital = [hospital_id(sk),hospital_branch,hospital_city,hospita_region] == == completed
+
+dim_payments = [payment_id(sk),payer_type,payment_status]
+
+fact_table = [bill_id,patient_id,visit_id,hospital_id,service_id,doctor_id,payment_id
+            quantity,unit_price,total_amount,insurance_amount]

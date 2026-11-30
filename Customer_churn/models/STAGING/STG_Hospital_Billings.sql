@@ -5,7 +5,7 @@
 
  {% set max_date %}
 
-    select coalesce(max(load_date),'1900-01-01') from {{ this }}
+    select dateadd(day,-2,coalesce(max(load_date),'1900-01-01')) from {{ this }}
 
 {% endset %}
 

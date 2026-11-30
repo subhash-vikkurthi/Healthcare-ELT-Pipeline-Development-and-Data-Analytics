@@ -1,1 +1,1 @@
-select {{type_conversion2('SENIOR_CITIZEN')}} from {{ source('customers_File', 'CUSTOMER_DATA') }} limit 25
+select * from {{source('customers_File','RAW_HOSPITAL_BILLING')}} limit 10

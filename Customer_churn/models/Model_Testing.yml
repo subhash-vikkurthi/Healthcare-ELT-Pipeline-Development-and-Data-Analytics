@@ -31,4 +31,34 @@ models:
                   values: ['Consultation','Pharmacy','Scan','Lab Test','Room Charges','Procedure']
                 config:
                   severity: warn
+                  
+        - name: DEPARTMENT
+          data_tests:
+            - not_null:
+                config:
+                  severity: warn
+            - accepted_values:
+                arguments:
+                  values: ['Orthopedics','Pediatrics','Dermatology','Neurology','Cardiology','General Medicine']
+                config:
+                  severity: warn
           
+        - name: PATIENT_AGE
+          data_tests:
+            - non_negitive_test
+
+        - name: QUANTITY_GEN
+          data_tests:
+            - non_negitive_test
+
+        - name: UNIT_PRICE_GEN
+          data_tests:
+            - non_negitive_test
+
+        - name: TOTAL_AMOUNT_GEN
+          data_tests:
+            - non_negitive_test
+
+        - name: INSURANCE_AMOUNT
+          data_tests:
+            - non_negitive_test
