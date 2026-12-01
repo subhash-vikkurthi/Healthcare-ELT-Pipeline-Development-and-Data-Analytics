@@ -8,3 +8,5 @@ sources:
       - name: RAW_HOSPITAL_BILLING
 
       - name: master_hospital_data
+
+      - name: test_scd
