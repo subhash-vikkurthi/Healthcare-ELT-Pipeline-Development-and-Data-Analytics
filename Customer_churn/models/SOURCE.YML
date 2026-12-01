@@ -1,12 +1,7 @@
 sources:
   - name: customers_File
-    database: CUSTOMER_DETAILS  
+    database: '{{target.database}}'  
     schema: BRONZE_LAYER  
     tables:
-      - name: CUSTOMER_DATA
-      
       - name: RAW_HOSPITAL_BILLING
-
-      - name: master_hospital_data
-
-      - name: test_scd
+        description: " Table contains RAW Billing Details"

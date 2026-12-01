@@ -1,7 +1,9 @@
 models:
     - name: STG_Hospital_Billings
+      description: "Staging model containing transformed hospital billing and patient visit information."
       columns:
         - name: BILL_ID
+          description: "Unique identifier for each hospital billing record."
           data_tests: 
             - unique
             - not_null:
@@ -9,6 +11,7 @@ models:
                   severity: warn
         
         - name: PATIENT_GENDER
+          description: "Gender of the patient associated with the billing record."
           data_tests:
             - accepted_values:
                 arguments:
@@ -17,6 +20,7 @@ models:
                   severity: warn
 
         - name: VISIT_TYPE
+          description: "Type of hospital visit such as Outpatient, Inpatient, or Emergency."
           data_tests:
             - accepted_values:
                 arguments:
@@ -25,6 +29,7 @@ models:
                   severity: warn
         
         - name: SERVICE_CATEGORY
+          description: "Category of medical service provided during the visit."
           data_tests:
             - accepted_values:
                 arguments: 
@@ -33,6 +38,7 @@ models:
                   severity: warn
                   
         - name: DEPARTMENT
+          description: "Hospital department responsible for providing the service."
           data_tests:
             - not_null:
                 config:
@@ -44,21 +50,26 @@ models:
                   severity: warn
           
         - name: PATIENT_AGE
+          description: "Age of the patient at the time of the visit."
           data_tests:
             - non_negitive_test
 
         - name: QUANTITY_GEN
+          description: "Quantity of services, medications, or procedures billed."
           data_tests:
             - non_negitive_test
 
         - name: UNIT_PRICE_GEN
+          description: "Price per unit of the service, medication, or procedure."
           data_tests:
             - non_negitive_test
 
         - name: TOTAL_AMOUNT_GEN
+          description: "Total amount charged before insurance deductions."
           data_tests:
             - non_negitive_test
 
         - name: INSURANCE_AMOUNT
+          description: "Amount covered or reimbursed by the patient's insurance provider."
           data_tests:
             - non_negitive_test

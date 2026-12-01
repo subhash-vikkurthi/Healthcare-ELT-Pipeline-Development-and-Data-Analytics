@@ -42,3 +42,5 @@ dim_payments = [payment_id(sk),payer_type,payment_status]
 
 fact_table = [bill_id,patient_id,visit_id,hospital_id,service_id,doctor_id,payment_id
             quantity,unit_price,total_amount,insurance_amount]
+
+pending = [{snapshot:[dim_payments]},ci/cd,adding descriptions]
