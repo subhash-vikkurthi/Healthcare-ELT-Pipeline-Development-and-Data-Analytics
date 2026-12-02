@@ -1,9 +1,9 @@
 snapshots:
-  - name: Payments_Status
+  - name: Payments_Status_snap
     relation: ref('DIM_Payments')
     config:
       schema: snapshots
-      database: dbt_objects
+      database: '{{target.database}}'
       unique_key: payment_key
       strategy: check
       check_cols:

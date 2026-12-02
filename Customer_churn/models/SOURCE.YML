@@ -1,6 +1,6 @@
 sources:
   - name: customers_File
-    database: '{{target.database}}'  
+    database: CUSTOMER_DETAILS  
     schema: BRONZE_LAYER  
     tables:
       - name: RAW_HOSPITAL_BILLING
